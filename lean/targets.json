@@ -9,5 +9,36 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-192707-1C73-LinMiaoYuShengConjecture511KyFanLI",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each admissible pair $(n,m)$ and each $k\\in\\{2,3\\}$, the conjecture asserts that every graph $G$ under the stated assumptions satisfies\n$$\n\\|LI(G)\\|_{F_k}\\le \\|LI(G_{m,n})\\|_{F_k},\n$$\nwith equality if and only if $G$ is isomorphic to $G_{m,n}$. Thus the conjecture asserts a unique maximizer up to isomorphism separately for each of the two norms.",
+          "title": "Unique maximizers of the Ky Fan 2- and 3-norms of graph LI-matrices (Lin–Miao–Yu–Sheng Conjecture 5.11)",
+          "value": "The conjecture asks whether one explicit graph determines both Ky Fan maxima at fixed vertex and edge counts, and whether each maximum determines the graph up to isomorphism. The equality clauses address the structure of the extremizers."
+        },
+        "zh": {
+          "statement": "猜想断言，对每一对满足条件的 $(n,m)$ 和每个 $k\\in\\{2,3\\}$，所有符合假设的图 $G$ 均满足\n$$\n\\|LI(G)\\|_{F_k}\\le \\|LI(G_{m,n})\\|_{F_k},\n$$\n且等号成立当且仅当 $G$ 与 $G_{m,n}$ 同构。两种范数各自的极大图在同构意义下均应唯一。",
+          "title": "图的 LI 矩阵的 Ky Fan 2-范数与 3-范数的唯一极大图（Lin–Miao–Yu–Sheng 猜想 5.11）",
+          "value": "猜想询问在固定顶点数和边数时，同一个显式构造的图能否分别给出两种 Ky Fan 范数的最大值，以及达到各自最大值能否唯一确定图的同构类。等号条件刻画极大图的结构。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Zhen Lin",
+          "Lianying Miao",
+          "Guanglong Yu",
+          "Han Sheng"
+        ],
+        "locator": "arXiv:2012.11162v2, §5, Conjecture 5.11, printed and PDF p. 20. The definitions of the LI-matrix and its Ky Fan k-norm are in §1, p. 3. The comparison graph is described in §2, p. 4, and drawn in Figure 2.1 on p. 6.",
+        "path": "README.md",
+        "prior_credit": "Lin, Miao, Yu and Sheng posed Conjecture 5.11 in the cited paper. TrureTuring contributors refuted the full conjecture at the pinned revision by exhibiting an admissible six-vertex, seven-edge graph that ties the comparison graph in the second Ky Fan norm and is nonisomorphic to it. The counterexample concerns the equality clause for k = 2.",
+        "revision": "897f791c90ed4958e8f0a301d587548a4466764d",
+        "sha256": "f9d955a6bc461be98be61a0acd2e0ea7b5ee50872bcac5db21a3b69385a64848"
+      },
+      "state": "preparing",
+      "target_digest": "8072db36c1c6cd67313cbcd3c41b04f24449d76522a47c153f9317c847ae738c"
+    }
+  }
 }
