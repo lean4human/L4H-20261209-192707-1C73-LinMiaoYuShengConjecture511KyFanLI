@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Together the inequalities force n ≥ 3, so the source upper bound has no issue with natural subtraction.",
+      "clause": "edge_range",
+      "conclusion": "The range restricts the universal graph comparison for both the upper bound and the equality characterization.",
+      "definitions": "The symbols n and m stand for the number of vertices and the number of unordered edges, respectively.",
+      "dependencies": "Natural arithmetic establishes the equivalence of the two forms of the upper edge bound under the lower bound.",
+      "hypotheses": "The p. 20 range n ≤ m ≤ 2n−3 is translated as n ≤ m and m+3 ≤ 2n over the naturals.",
+      "nonvacuity": "The minimum admissible pair n=m=3 permits the triangle. The construction also supplies a graph for every admissible pair.",
+      "quantifiers": "Each natural order n and size m satisfying the two inequalities is quantified universally.",
+      "scope_and_credit": "The edge range is part of Conjecture 5.11 as posed by Lin, Miao, Yu and Sheng on p. 20.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=3 the assumptions permit the triangle and exclude the graphs with fewer than three edges.",
+      "clause": "graph_domain",
+      "conclusion": "The norm comparison and the equality criterion apply to the same arbitrary graph under both assumptions.",
+      "definitions": "Fin n labels the vertices and the SimpleGraph edge set consists of unordered edges without loops.",
+      "dependencies": "An n-vertex finite graph can be relabelled on Fin n, preserving the unordered edge count and the LI singular values.",
+      "hypotheses": "G.Connected and Nat.card G.edgeSet = m supply precisely the connectivity and edge-count assumptions on G.",
+      "nonvacuity": "The comparison graph on Fin n supplies a connected simple graph with m edges throughout the admissible range.",
+      "quantifiers": "For every admissible order and size, the target ranges over every connected simple graph of that size on Fin n.",
+      "scope_and_credit": "The simple finite undirected convention comes from the authors’ opening paragraph of §1 on p. 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Every admissible order is at least three, so division by the real cast of n has a nonzero denominator.",
+      "clause": "shifted_laplacian",
+      "conclusion": "The subtraction of the mean degree times the identity gives the real matrix used on both sides of the norm comparison.",
+      "definitions": "The graph Laplacian is D(G)−A(G) and the typed matrix one is the identity on Fin n.",
+      "dependencies": "The definition uses Mathlib lapMatrix and real scalar multiplication of the identity matrix.",
+      "hypotheses": "The edge-count equality for G identifies its computed edge cardinality with m. The construction has the same count.",
+      "nonvacuity": "On the triangle, the shift is twice the identity, because the order and size both equal three.",
+      "quantifiers": "The shifted matrix is formed for the arbitrary G and for the comparison graph on the same n vertices.",
+      "scope_and_credit": "The Laplacian is defined in §1 on p. 2 and the LI shift in §1 on p. 3 of the authors’ paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The case m=n gives one triangle. The case m=2n−3 uses all vertices of the triangle book and leaves zero pendants.",
+      "clause": "comparison_graph",
+      "conclusion": "The definition supplies the graph on the right of the inequality and the graph in the isomorphism criterion.",
+      "definitions": "The relation makes vertex zero universal and adds the unordered pairs from vertex one to the specified interval.",
+      "dependencies": "SimpleGraph.fromRel symmetrizes the relation and excludes loops. The strict cutoff is the successor of the inclusive upper index.",
+      "hypotheses": "The lower edge bound gives at least one triangle. The upper edge bound puts the greatest extra neighbour at most at n−1.",
+      "nonvacuity": "The universal vertex ensures connectivity, and the n−1 star edges plus m−n+1 extra edges total m.",
+      "quantifiers": "For each admissible pair, the same explicitly labelled graph is used for both norm indices.",
+      "scope_and_credit": "The p. 4 print reads 2n−m+3. The p. 6 figure and the prescribed order and size fix 2n−m−3, since the book uses m−n+3 vertices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n=3 and k=3 the sum includes all three singular values, with any zero or repetition retained.",
+      "clause": "ky_fan_norm",
+      "conclusion": "The one-based sum from 1 to k equals the zero-based sum over Fin k used for each comparison.",
+      "definitions": "Ky Fan k-norm is the sum of the k largest singular values, with multiplicity and nonincreasing order.",
+      "dependencies": "Matrix.toEuclideanLin uses the Euclidean coordinates and Mathlib singularValues provides the ordered sequence.",
+      "hypotheses": "The end index is within the matrix order because the goal assumes k is two or three and forces n ≥ 3.",
+      "nonvacuity": "Every admissible graph gives a real n by n shifted matrix, so both displayed norms have well-defined arguments.",
+      "quantifiers": "The norm is evaluated at each permitted k on each of the two real square matrices of order n.",
+      "scope_and_credit": "The authors define the LI Ky Fan sum in §1 on p. 3 after introducing the ordered singular values on p. 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both indices are within the permitted dimension even at the minimum admissible order of three.",
+      "clause": "norm_indices",
+      "conclusion": "Each index has its own upper bound and its own biconditional for equality up to isomorphism.",
+      "definitions": "The disjunction k = 2 ∨ k = 3 expresses exactly membership in the indicated two-element set.",
+      "dependencies": "The Ky Fan definition feeds both instances of the same proposition, with the index chosen by the final universal quantifier.",
+      "hypotheses": "The same requirements on order, size, connectivity and edge count govern the k=2 and k=3 cases.",
+      "nonvacuity": "The triangle instance admits both indices, and the comparison graph provides a witness at every admissible size.",
+      "quantifiers": "The universal quantifier requires each of the two norm indices for each admissible graph and pair of sizes.",
+      "scope_and_credit": "The two named norms on p. 20 and the per-norm extremal statements preceding the conjecture support this per-index reading.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the input is the comparison graph itself, the inequality specializes to reflexivity of the real order.",
+      "clause": "upper_bound",
+      "conclusion": "The inequality puts the conjectured maximum on the right and includes the equality case.",
+      "definitions": "The left norm is evaluated on the arbitrary graph, and the right norm on the explicit comparison graph.",
+      "dependencies": "The formula uses the shifted graph Laplacian and the ordered singular-value sum exactly as defined above.",
+      "hypotheses": "Only the edge range, graph conditions and two permitted indices govern the comparison.",
+      "nonvacuity": "The comparison graph belongs to the admissible class, so an upper bound by its own value would be attained.",
+      "quantifiers": "The ≤ inequality is required for each admissible graph, for each admissible pair and for each permitted norm index.",
+      "scope_and_credit": "This clause expresses the maximal value part of Conjecture 5.11 for each norm mentioned by the authors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The comparison graph is a valid input and isomorphic to itself, so the equality clause has an attained case.",
+      "clause": "equality_iff_isomorphic",
+      "conclusion": "Equal norm values imply isomorphism, and isomorphism implies equal norm values, for the same k and pair of sizes.",
+      "definitions": "Nonempty (G ≃g linMiaoYuShengGmn n m) means there exists a graph isomorphism to the comparison graph.",
+      "dependencies": "Graph isomorphism and the two shifted matrix norms appear in the same proposition with the upper bound as its other conjunct.",
+      "hypotheses": "The biconditional retains the original admissible range and graph assumptions without strengthening them.",
+      "nonvacuity": "An isomorphic relabelling preserves both the Laplacian and the identity shift by permutation conjugation, and hence preserves singular values.",
+      "quantifiers": "The equality equivalence is asserted universally and separately at each of the two indices.",
+      "scope_and_credit": "The authors posed the uniqueness clause on p. 20. The registered TrureTuring result contradicts its equality-to-isomorphism implication at n=6, m=7, k=2.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1bb252f592d47bc0cd855e1db18e4b1fe204d08ae5dd136656c76c6e5ad0ae45",
+  "repository": "lean4human/L4H-20261209-192707-1C73-LinMiaoYuShengConjecture511KyFanLI",
+  "reviewer_operation": "site-review-3q7GUSJBYjDmgf9Vg4Pe5I984mhEof6qJKpbCfruroM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen original statement and assumptions cover the quantifiers, simple graph convention, connectivity, edge count, two admissible indices, shifted matrix, ordered Ky Fan sums, upper bound and equality biconditional. Pages 2–3 of the fixed paper give the ambient conventions and definitions. At p. 20, the phrase “with n and m edges” is read with n vertices and m edges as in §§1–2. The p. 4 pendant count is corrected using the p. 6 figure and the specified order and size. Separate extremality for each norm is carried as two instances of the universal index quantifier.",
+  "source_digest": "f9d955a6bc461be98be61a0acd2e0ea7b5ee50872bcac5db21a3b69385a64848",
+  "target_id": "proposition"
+}

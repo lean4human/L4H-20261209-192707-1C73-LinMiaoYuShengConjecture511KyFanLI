@@ -24,6 +24,30 @@
           "value": "猜想询问在固定顶点数和边数时，同一个显式构造的图能否分别给出两种 Ky Fan 范数的最大值，以及达到各自最大值能否唯一确定图的同构类。等号条件刻画极大图的结构。"
         }
       },
+      "review": {
+        "boundary_cases": "The lower edge endpoint gives a single triangle with pendants. The upper endpoint gives zero pendants. The joint bounds imply n ≥ 3.",
+        "correspondence": {
+          "conclusion": "For every permitted index, the comparison graph provides the asserted upper bound, with equality equivalent in both directions to graph isomorphism.",
+          "correspondence": "The upper edge bound is expressed without natural subtraction and both norms use a sum over zero-based Fin k. The graph labels implement Figure 2.1.",
+          "definitions": "Pages 2–3 define the graph Laplacian, LI shift and ordered singular values. The comparison graph is specified on p. 4 and in Figure 2.1 on p. 6.",
+          "hypotheses": "The Lean target uses natural parameters n and m with n ≤ m and m+3 ≤ 2n, then assumes connectivity and edge cardinality m for a simple graph on Fin n.",
+          "reviewer": "site-review-3q7GUSJBYjDmgf9Vg4Pe5I984mhEof6qJKpbCfruroM",
+          "scope": "The target contains the full per-index Conjecture 5.11. The registered disproof uses the equality implication for the second norm at one admissible pair.",
+          "source_statement": "Conjecture 5.11 on p. 20 asks for the unique maximizer of each of the second and third Ky Fan norms among connected graphs of the prescribed order and size."
+        },
+        "dependencies": "The target uses the Mathlib graph Laplacian, SimpleGraph.fromRel, Euclidean linear maps, singular values and graph isomorphism. The later disproof uses a fixed TrureTuring theorem.",
+        "domains": "The underlying graphs are finite simple undirected graphs and the matrices are n by n over the reals. Index k ranges over the natural numbers two and three.",
+        "evidence": {
+          "audit_sha256": "f6c9265c398997d603ce9fd098a5f24a2fecd34532333e3199d43c728e06331e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1bb252f592d47bc0cd855e1db18e4b1fe204d08ae5dd136656c76c6e5ad0ae45"
+        },
+        "nonvacuity": "For every admissible pair, the n−1 edges of the universal star and the m−n+1 extra edges produce an admissible graph, including the triangle at n=m=3.",
+        "preparer": "site-publication-897f791c90ed4958e8f0a301d587548a4466764d",
+        "reviewer": "site-review-3q7GUSJBYjDmgf9Vg4Pe5I984mhEof6qJKpbCfruroM",
+        "source_sha256": "f9d955a6bc461be98be61a0acd2e0ea7b5ee50872bcac5db21a3b69385a64848",
+        "target_digest": "8072db36c1c6cd67313cbcd3c41b04f24449d76522a47c153f9317c847ae738c"
+      },
       "source": {
         "authors": [
           "Zhen Lin",
@@ -37,7 +61,7 @@
         "revision": "897f791c90ed4958e8f0a301d587548a4466764d",
         "sha256": "f9d955a6bc461be98be61a0acd2e0ea7b5ee50872bcac5db21a3b69385a64848"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8072db36c1c6cd67313cbcd3c41b04f24449d76522a47c153f9317c847ae738c"
     }
   }
